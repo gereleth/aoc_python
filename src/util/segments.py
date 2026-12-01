@@ -159,13 +159,29 @@ class Segment2D:
         self.y0 = y0
         self.y1 = y1
 
-    def difference(self, other: "Segment2D") -> List["Segment2D"]:
-        if (
+    def intersects(self, other: "Segment2D") -> bool:
+        return not (
             other.x0 > self.x1
             or other.x1 < self.x0
             or other.y0 > self.y1
             or other.y1 < self.y0
-        ):
+        )
+
+    def intersection(self, other: "Segment2D") -> "Segment2D":
+        if not self.intersects(other):
+            raise ValueError(f"Segments {self} and {other} do not intersect")
+        return Segment2D(
+            max(self.x0, other.x0),
+            min(self.x1, other.x1),
+            max(self.y0, other.y0),
+            min(self.y1, other.y1),
+        )
+
+    def area(self) -> int:
+        return (self.x1 - self.x0 + 1) * (self.y1 - self.y0 + 1)
+
+    def difference(self, other: "Segment2D") -> List["Segment2D"]:
+        if not self.intersects(other):
             # if they don't intersect return initial rectangle
             return [self]
         # now start cutting
