@@ -9,9 +9,7 @@ def min_instructions(barcode: str) -> int:
     if nunique == 0:
         return 1
     for length in range(nunique, len(barcode)):
-        parts = [barcode[i : i + length] for i in range(0, len(barcode), length)]
-        parts[-1] += "?" * (length - len(parts[-1]))
-        if all(len(set(p[i] for p in parts) - q) <= 1 for i in range(length)):
+        if all(len(set(barcode[i::length]) - q) <= 1 for i in range(length)):
             return length
     return len(barcode)
 
@@ -29,13 +27,30 @@ def part2(text_input: str) -> int:
     return total
 
 
-test_input = """
+test_input_1 = """
 rgbrgbrgbr
 ?rv
 o??v???y
 ??bg?v??
 ??b?????
 ???
+""".strip()
+
+test_input_2 = """
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
 """.strip()
 
 
@@ -49,8 +64,8 @@ def test_min_instructions():
 
 
 def test_part1():
-    assert part1(test_input) == 16
+    assert part1(test_input_1) == 16
 
 
 def test_part2():
-    assert part2(test_input) == 16
+    assert part2(test_input_2) == 16
