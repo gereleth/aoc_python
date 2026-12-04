@@ -65,11 +65,13 @@ def part2(text_input: str) -> int:
     for i, (r1, c1) in enumerate(trees):
         for r2, c2 in trees[i + 1 :]:
             dr, dc = r2 - r1, c2 - c1
+            # prevent double counting: if we already have ABCD we don't want BCDA
+            if dc <= 0:
+                continue
             # third and fourth trees making a square with these two
             if (r2 + dc, c2 - dr) in trees_set and (r1 + dc, c1 - dr) in trees_set:
                 total += 1
-    # squares are double-counted: ABCD - as AB and as AD
-    return total // 2
+    return total
 
 
 test_input_1 = """
