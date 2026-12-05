@@ -57,14 +57,14 @@ def part2(text_input: str) -> int:
     return sum(seen)
 
 
-test_input_1 = """
+test_input = """
 [9] [*9] [/2] [1->9] [oct] [bksp]
 """.strip()
 
 
 def test_part1():
-    assert part1(test_input_1) == 4268
+    assert part1(test_input) == 4268
 
 
 def test_part2():
-    assert part2(test_input_1) == 35332647
+    assert part2(test_input) == 35332647
