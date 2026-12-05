@@ -4,37 +4,21 @@ from functools import partial
 day_title = "Rhythmic Factory"
 
 
-def append(x: int, a: int):
-    return 10 * x + a
-
-
-def divide(x: int, a: int):
-    return x // a
-
-
-def multiply(x: int, a: int):
-    return x * a
-
-
-def replace(x: int, a: str, b: str):
-    return int(str(x).replace(a, b))
-
-
 def button_to_fn(button: str):
     button = button[1:-1]
     if button == "bksp":
         return lambda x: x // 10
     elif button == "oct":
-        return lambda x: int(str(oct(x))[2:])
+        return lambda x: int(oct(x)[2:])
     elif button.isnumeric():
-        return partial(append, a=int(button))
+        return partial((lambda x, a: 10 * x + a), a=int(button))
     elif button.startswith("*"):
-        return partial(multiply, a=int(button[1:]))
+        return partial((lambda x, a: x * a), a=int(button[1:]))
     elif button.startswith("/"):
-        return partial(divide, a=int(button[1:]))
+        return partial((lambda x, a: x // a), a=int(button[1:]))
     elif "->" in button:
         a, b = button.split("->")
-        return partial(replace, a=a, b=b)
+        return partial((lambda x, a, b: int(str(x).replace(a, b))), a=a, b=b)
     else:
         raise ValueError("Unknown button", button)
 
