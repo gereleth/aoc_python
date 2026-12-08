@@ -4,7 +4,7 @@
 
 __pycache__
 venv
-env.sh
+.env
 
 
 # input data loaded by advent-of-code-data
