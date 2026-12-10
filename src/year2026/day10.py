@@ -70,9 +70,8 @@ def part2(text_input: str) -> int:
         start = (1, 1)
         finish = (len(partitions[0]) - 2, len(partitions[0][0]) - 2)
         positions = tuple(start for p in partitions)
-        lower_bound = max(
-            abs(pos[0] - finish[0]) + abs(pos[1] - finish[1]) for pos in positions
-        )
+        floods = [RoboMap("\n".join(p)).flood_fill(*finish) for p in partitions]
+        lower_bound = max(f[pos] for f, pos in zip(floods, positions))
         cost = 0
         state = (lower_bound, cost, positions)
         queue = [state]
@@ -85,7 +84,6 @@ def part2(text_input: str) -> int:
             #     print(len(queue), last_lb, last_cost, last_positions)
             if all(p == finish for p in last_positions):
                 totals.append(last_cost)
-                # print(totals)
                 break
             for dr, dc in DIRECTIONS:
                 positions = tuple(
@@ -95,10 +93,7 @@ def part2(text_input: str) -> int:
                     for i, (last_r, last_c) in enumerate(last_positions)
                 )
                 cost = last_cost + 1
-                lower_bound = cost + max(
-                    abs(pos[0] - finish[0]) + abs(pos[1] - finish[1])
-                    for pos in positions
-                )
+                lower_bound = cost + max(f[pos] for f, pos in zip(floods, positions))
                 if min_pos_cost.get(positions, inf) <= cost:
                     continue
                 min_pos_cost[positions] = cost
