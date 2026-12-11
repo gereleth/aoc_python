@@ -24,6 +24,20 @@ L..7..
 """.strip()
 
 
+test_input_1 = """
+..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........
+""".strip()
+
+
 class Tile:
     def __init__(self, char: str, r: int, c: int):
         dirs = CHAR_TO_DIRS.get(char, 0)
@@ -158,10 +172,12 @@ def part2(text_input: str) -> int:
 
 def test_part1():
     assert part1(test_input) == 290521
+    assert part1(test_input_1) == 1853455
 
 
 def test_part2():
     assert part2(test_input) == 662985
+    assert part2(test_input_1) == 2663193
 
 
 # %%
