@@ -5,11 +5,14 @@ class Segment1D:
     """Represents an inclusive range of integers from a to b"""
 
     def __init__(self, a: int, b: int):
-        self.a = a
-        self.b = b
+        self.a = min(a, b)
+        self.b = max(a, b)
 
     def intersects(self, other: "Segment1D") -> bool:
         return max(self.a, other.a) <= min(self.b, other.b)
+
+    def borders(self, other: "Segment1D") -> bool:
+        return min(self.b, other.b) == max(self.a, other.a) - 1
 
     def contains(self, other: "Segment1D") -> bool:
         return other.a >= self.a and other.b <= self.b
@@ -18,8 +21,8 @@ class Segment1D:
         return f"[{self.a}, {self.b}]"
 
     def union(self, other: "Segment1D") -> "Segment1D":
-        if not self.intersects(other):
-            raise ValueError(f"Segments {self} and {other} do not intersect")
+        if not (self.borders(other) or self.intersects(other)):
+            raise ValueError(f"Segments {self} and {other} aren't next to each other")
         return Segment1D(min(self.a, other.a), max(self.b, other.b))
 
     def intersection(self, other: "Segment1D") -> "Segment1D":
@@ -74,12 +77,13 @@ class Segment1DCollection:
     def __add__(self, segment: Segment1D):
         insert_index = -1
         for i, s in enumerate(self.segments):
-            if s.intersects(segment):
+            if s.intersects(segment) or s.borders(segment):
                 combined = s.union(segment)
                 self.segments[i] = combined
                 insert_index = None
-                while i + 1 < len(self.segments) and self.segments[i + 1].intersects(
-                    combined
+                while i + 1 < len(self.segments) and (
+                    self.segments[i + 1].borders(combined)
+                    or self.segments[i + 1].intersects(combined)
                 ):
                     self.segments[i] = combined.union(self.segments[i + 1])
                     self.segments.pop(i + 1)
